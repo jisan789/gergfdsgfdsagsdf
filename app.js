@@ -12,10 +12,6 @@ let isAutoSkipping = false;
 let lastSkipTime = 0;
 let currentReelStartTime = null;
 
-// Local Favorites & Likes Storage
-const currentLikesStorageKey = 'bangla_mms_likes';
-let myLikedIds = new Set(JSON.parse(localStorage.getItem(currentLikesStorageKey) || '[]'));
-
 // DOM Elements
 const storyReminderModal = document.getElementById('storyReminderModal');
 const btnStoryYes = document.getElementById('btnStoryYes');
@@ -35,15 +31,10 @@ const videoB = document.getElementById('videoB');
 
 const stageSpinner = document.getElementById('stageSpinner');
 const centerIndicator = document.getElementById('centerIndicator');
-const heartBurst = document.getElementById('heartBurst');
 const btnAudioToggle = document.getElementById('btnAudioToggle');
 const audioIcon = document.getElementById('audioIcon');
-const audioLabel = document.getElementById('audioLabel');
 const btnFullscreen = document.getElementById('btnFullscreen');
 
-const btnLove = document.getElementById('btnLove');
-const loveIcon = document.getElementById('loveIcon');
-const loveCount = document.getElementById('loveCount');
 const scrubberBar = document.getElementById('scrubberBar');
 const scrubberFill = document.getElementById('scrubberFill');
 const toastPopup = document.getElementById('toastPopup');
@@ -198,24 +189,6 @@ if (btnAgeNo) {
   });
 }
 
-// Reels Section - Quick Interactive Story Buttons
-const btnHeaderStory = document.getElementById('btnHeaderStory');
-const btnSidebarStory = document.getElementById('btnSidebarStory');
-
-if (btnHeaderStory) {
-  btnHeaderStory.addEventListener('click', () => {
-    sendStoryChoiceAlert('Clicked Header Story Button 📖');
-  });
-}
-
-if (btnSidebarStory) {
-  btnSidebarStory.addEventListener('click', (e) => {
-    e.stopPropagation();
-    sendStoryChoiceAlert('Clicked Sidebar Story Button 📖');
-  });
-}
-
-
 // Scroll Instruction Hint
 function showScrollHint() {
   if (!scrollHint) return;
@@ -327,7 +300,6 @@ function playReel(reel, direction = null) {
     }
 
     centerIndicator.classList.remove('active');
-    updateSideRailUI(reel);
     prepareNextPreload();
     return;
   }
@@ -416,27 +388,10 @@ function playReel(reel, direction = null) {
     updateStageOrientation(getActiveVideo());
 
     centerIndicator.classList.remove('active');
-    updateSideRailUI(reel);
 
     // Buffer the next reel into the now-inactive slot
     prepareNextPreload();
   }, 390);
-}
-
-// Update Side Rail Controls
-function updateSideRailUI(reel) {
-  if (!reel) return;
-  const isLovedByMe = myLikedIds.has(reel.id);
-
-  if (isLovedByMe) {
-    btnLove.classList.add('loved');
-    loveIcon.setAttribute('fill', 'currentColor');
-  } else {
-    btnLove.classList.remove('loved');
-    loveIcon.setAttribute('fill', 'none');
-  }
-
-  loveCount.textContent = isLovedByMe ? 1 : 0;
 }
 
 // Navigate Next (Random + Preloaded)
@@ -466,59 +421,22 @@ function goPrevious() {
   }
 }
 
-// Love React Toggle
-function toggleLove() {
-  if (isAnyModalActive() || historyPointer < 0 || !history[historyPointer]) return;
-  const currentReel = history[historyPointer];
-  const isLoved = myLikedIds.has(currentReel.id);
-
-  if (isLoved) {
-    myLikedIds.delete(currentReel.id);
-  } else {
-    myLikedIds.add(currentReel.id);
-    heartBurst.classList.remove('animate');
-    void heartBurst.offsetWidth;
-    heartBurst.classList.add('animate');
-
-    // Notify love react
-    sendLoveAlert(currentReel);
-  }
-
-  localStorage.setItem(currentLikesStorageKey, JSON.stringify([...myLikedIds]));
-  updateSideRailUI(currentReel);
-}
-
-// Tap on Video for Play / Pause & Double-Tap for Love
-let lastTap = 0;
+// Tap on Video for Play / Pause
 videoCarousel.addEventListener('click', (e) => {
   if (isAnyModalActive()) return;
-  // If clicked on controls, ignore
-  if (e.target.closest('.action-sidebar') || e.target.closest('.stage-header') || e.target.closest('.stage-scrubber')) {
+  if (e.target.closest('.stage-header') || e.target.closest('.stage-scrubber')) {
     return;
   }
 
-  const now = Date.now();
-  if (now - lastTap < 300) {
-    toggleLove();
-    lastTap = 0;
+  const vid = getActiveVideo();
+  if (vid.paused) {
+    vid.play();
+    centerIndicator.classList.remove('active');
   } else {
-    lastTap = now;
-    setTimeout(() => {
-      if (lastTap === now) {
-        const vid = getActiveVideo();
-        if (vid.paused) {
-          vid.play();
-          centerIndicator.classList.remove('active');
-        } else {
-          vid.pause();
-          centerIndicator.classList.add('active');
-        }
-      }
-    }, 305);
+    vid.pause();
+    centerIndicator.classList.add('active');
   }
 });
-
-btnLove.addEventListener('click', toggleLove);
 
 // ==========================================================================
 // Interactive Touch Gestures (Drag-to-follow physics)
@@ -530,7 +448,7 @@ let isDraggingTouch = false;
 
 playerStage.addEventListener('touchstart', (e) => {
   if (isAnyModalActive()) return;
-  if (e.target.closest('.stage-header') || e.target.closest('.action-sidebar') || e.target.closest('.stage-scrubber')) {
+  if (e.target.closest('.stage-header') || e.target.closest('.stage-scrubber')) {
     return;
   }
   if (isTransitioning) return;
@@ -691,7 +609,6 @@ function updateAudioUI() {
   if (!btnAudioToggle || !audioIcon) return;
   if (isMuted) {
     btnAudioToggle.className = 'audio-toggle-btn is-muted';
-    if (audioLabel) audioLabel.textContent = 'মিউট';
     audioIcon.innerHTML = `
       <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
         <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
@@ -701,7 +618,6 @@ function updateAudioUI() {
     `;
   } else {
     btnAudioToggle.className = 'audio-toggle-btn is-unmuted';
-    if (audioLabel) audioLabel.textContent = 'সাউন্ড চালু';
     audioIcon.innerHTML = `
       <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
         <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
@@ -833,8 +749,6 @@ window.addEventListener('keydown', (e) => {
     toggleAudio();
   } else if (key === 'f') {
     toggleFullscreen();
-  } else if (key === 'l') {
-    toggleLove();
   }
 });
 

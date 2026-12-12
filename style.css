@@ -273,42 +273,21 @@ html, body {
 .stage-logo {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  font-size: 1rem;
+  font-size: 1.02rem;
   font-weight: 700;
   letter-spacing: -0.01em;
+  white-space: nowrap;
   color: #ffffff;
   text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
   pointer-events: auto;
-}
-
-.bangla-emblem {
-  position: relative;
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  background: #006a4e;
-  border: 1px solid rgba(52, 211, 153, 0.5);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 0 10px rgba(0, 106, 78, 0.65);
-  flex-shrink: 0;
-}
-
-.bangla-emblem::after {
-  content: '';
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #f42a41;
-  box-shadow: 0 0 6px rgba(244, 42, 65, 0.85);
 }
 
 .header-left {
   display: flex;
   align-items: center;
   gap: 8px;
+  flex-shrink: 0;
+  white-space: nowrap;
   pointer-events: auto;
 }
 
@@ -316,17 +295,19 @@ html, body {
   display: flex;
   align-items: center;
   gap: 8px;
+  flex-shrink: 0;
+  white-space: nowrap;
   pointer-events: auto;
 }
 
-/* Audio Mute / Unmute Toggle Button (Luxury Frosted Pill) */
+/* Audio Mute / Unmute Toggle Button (Red/Green Status Indicator) */
 .audio-toggle-btn {
   position: relative;
   z-index: 50;
   pointer-events: auto !important;
   touch-action: manipulation;
   height: 34px;
-  padding: 0 11px 0 9px;
+  padding: 0 10px;
   border-radius: 9999px;
   background: rgba(18, 20, 26, 0.72);
   backdrop-filter: blur(14px);
@@ -336,6 +317,7 @@ html, body {
   display: flex;
   align-items: center;
   gap: 6px;
+  flex-shrink: 0;
   cursor: pointer;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
   transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1),
@@ -402,16 +384,17 @@ html, body {
 }
 
 .audio-toggle-btn.is-muted {
-  background: rgba(20, 22, 28, 0.75);
-  border-color: rgba(255, 255, 255, 0.14);
-  color: rgba(255, 255, 255, 0.72);
+  background: rgba(244, 42, 65, 0.18);
+  border-color: rgba(244, 42, 65, 0.62);
+  color: #fecdd3;
+  box-shadow: 0 0 14px rgba(244, 42, 65, 0.28);
 }
 
 .audio-toggle-btn.is-unmuted {
-  background: rgba(16, 185, 129, 0.18);
-  border-color: rgba(16, 185, 129, 0.55);
+  background: rgba(16, 185, 129, 0.2);
+  border-color: rgba(16, 185, 129, 0.68);
   color: #a7f3d0;
-  box-shadow: 0 0 16px rgba(16, 185, 129, 0.28);
+  box-shadow: 0 0 16px rgba(16, 185, 129, 0.32);
 }
 
 .audio-icon-wrap {
@@ -420,52 +403,22 @@ html, body {
   justify-content: center;
 }
 
-.audio-label {
-  font-size: 0.74rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
+.audio-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-/* Sound Wave Bars Animation */
-.sound-wave-bars {
-  display: flex;
-  align-items: center;
-  gap: 2px;
-  height: 12px;
+.audio-toggle-btn.is-muted .audio-status-dot {
+  background-color: #f42a41;
+  box-shadow: 0 0 8px rgba(244, 42, 65, 0.9);
 }
 
-.sound-wave-bars .bar {
-  width: 2px;
-  height: 100%;
-  background: currentColor;
-  border-radius: 1px;
-  opacity: 0.3;
-  transform: scaleY(0.3);
-  transition: transform 0.2s ease, opacity 0.2s ease;
-}
-
-.audio-toggle-btn.is-unmuted .sound-wave-bars .bar {
-  opacity: 1;
-  animation: soundWave 0.9s ease-in-out infinite alternate;
-}
-
-.audio-toggle-btn.is-unmuted .sound-wave-bars .bar:nth-child(1) {
-  animation-delay: 0s;
-  height: 60%;
-}
-.audio-toggle-btn.is-unmuted .sound-wave-bars .bar:nth-child(2) {
-  animation-delay: 0.25s;
-  height: 100%;
-}
-.audio-toggle-btn.is-unmuted .sound-wave-bars .bar:nth-child(3) {
-  animation-delay: 0.45s;
-  height: 75%;
-}
-
-@keyframes soundWave {
-  0% { transform: scaleY(0.35); }
-  100% { transform: scaleY(1); }
+.audio-toggle-btn.is-unmuted .audio-status-dot {
+  background-color: #10b981;
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.95);
 }
 
 /* ==========================================================================
