@@ -33,6 +33,7 @@ const stageSpinner = document.getElementById('stageSpinner');
 const centerIndicator = document.getElementById('centerIndicator');
 const btnAudioToggle = document.getElementById('btnAudioToggle');
 const audioIcon = document.getElementById('audioIcon');
+const btnCopyLink = document.getElementById('btnCopyLink');
 const btnFullscreen = document.getElementById('btnFullscreen');
 
 const scrubberBar = document.getElementById('scrubberBar');
@@ -725,6 +726,80 @@ if (btnFullscreen) {
 document.addEventListener('fullscreenchange', updateFullscreenUI);
 document.addEventListener('webkitfullscreenchange', updateFullscreenUI);
 
+// Copy Direct Video Streaming Link
+const COPY_LINK_SVG = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+</svg>`;
+const COPIED_CHECK_SVG = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+  <polyline points="20 6 9 17 4 12"></polyline>
+</svg>`;
+let copyResetTimer = null;
+
+function fallbackCopyText(text) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly', '');
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  const ok = document.execCommand('copy');
+  document.body.removeChild(ta);
+  return ok;
+}
+
+async function copyCurrentVideoLink(e) {
+  if (isAnyModalActive()) return;
+  if (e) {
+    e.preventDefault();
+    e.stopPropagation();
+  }
+  const currentReel = historyPointer >= 0 ? history[historyPointer] : null;
+  const activeVid = getActiveVideo();
+  const url = (currentReel && currentReel.url) || (activeVid && (activeVid.currentSrc || activeVid.src)) || '';
+  if (!url) {
+    showToast('লিংক পাওয়া যায়নি ⚠️');
+    return;
+  }
+
+  let copied = false;
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(url);
+      copied = true;
+    } else {
+      copied = fallbackCopyText(url);
+    }
+  } catch (_) {
+    try { copied = fallbackCopyText(url); } catch (__) { copied = false; }
+  }
+
+  if (copied) {
+    if (btnCopyLink) {
+      btnCopyLink.classList.add('is-copied');
+      btnCopyLink.innerHTML = COPIED_CHECK_SVG;
+      clearTimeout(copyResetTimer);
+      copyResetTimer = setTimeout(() => {
+        btnCopyLink.classList.remove('is-copied');
+        btnCopyLink.innerHTML = COPY_LINK_SVG;
+      }, 1500);
+    }
+    showToast('লিংক কপি করা হয়েছে 🔗');
+  } else {
+    showToast('লিংক কপি করা যায়নি ⚠️');
+  }
+}
+
+if (btnCopyLink) {
+  btnCopyLink.addEventListener('click', copyCurrentVideoLink);
+  btnCopyLink.addEventListener('touchend', (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    copyCurrentVideoLink();
+  });
+}
+
 // Keyboard Navigation
 window.addEventListener('keydown', (e) => {
   if (isAnyModalActive()) return;
@@ -747,6 +822,8 @@ window.addEventListener('keydown', (e) => {
     }
   } else if (key === 'm') {
     toggleAudio();
+  } else if (key === 'c' && !e.ctrlKey && !e.metaKey) {
+    copyCurrentVideoLink();
   } else if (key === 'f') {
     toggleFullscreen();
   }

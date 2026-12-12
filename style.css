@@ -344,6 +344,7 @@ html, body {
   transform: scale(0.93);
 }
 
+.copy-link-btn,
 .fullscreen-toggle-btn {
   position: relative;
   z-index: 50;
@@ -360,18 +361,22 @@ html, body {
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
   cursor: pointer;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
   transition: transform 0.18s var(--spring-ease),
               background 0.2s ease,
               border-color 0.2s ease,
+              box-shadow 0.2s ease,
               color 0.2s ease;
 }
 
+.copy-link-btn *,
 .fullscreen-toggle-btn * {
   pointer-events: none;
 }
 
+.copy-link-btn:hover,
 .fullscreen-toggle-btn:hover {
   transform: scale(1.06);
   background: rgba(0, 106, 78, 0.5);
@@ -379,8 +384,16 @@ html, body {
   color: #ffffff;
 }
 
+.copy-link-btn:active,
 .fullscreen-toggle-btn:active {
   transform: scale(0.93);
+}
+
+.copy-link-btn.is-copied {
+  background: rgba(16, 185, 129, 0.22);
+  border-color: rgba(16, 185, 129, 0.75);
+  color: #a7f3d0;
+  box-shadow: 0 0 14px rgba(16, 185, 129, 0.35);
 }
 
 .audio-toggle-btn.is-muted {
