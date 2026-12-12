@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
   <script>
     // Force clear browser caches & service workers
@@ -16,39 +16,41 @@
   </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>ReelStream</title>
-  <meta name="description" content="Minimalist Smooth Reel Video Player">
+  <meta name="referrer" content="no-referrer">
+  <title>Bangla MMS</title>
+  <meta name="description" content="Bangla MMS — মিনিমালিস্ট স্মুথ বাংলা ভিডিও প্লেয়ার">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
 /* ==========================================================================
-   ReelStream - Streamlined, Non-Scroll Video Player Design System
+   Bangla MMS - Bangla Theme Streamlined Video Player Design System
    ========================================================================== */
 
 :root {
-  --bg-page: #060709;
+  --bg-page: #030b08;
   --bg-stage: #000000;
-  --bg-panel: #111217;
-  --bg-input: #1a1b22;
-  --bg-btn: rgba(22, 23, 29, 0.7);
-  --bg-btn-hover: rgba(255, 255, 255, 0.2);
+  --bg-panel: #081812;
+  --bg-input: #0f241c;
+  --bg-btn: rgba(6, 26, 18, 0.72);
+  --bg-btn-hover: rgba(0, 106, 78, 0.48);
 
-  --border-subtle: rgba(255, 255, 255, 0.12);
-  --border-hover: rgba(255, 255, 255, 0.28);
+  --border-subtle: rgba(16, 185, 129, 0.24);
+  --border-hover: rgba(52, 211, 153, 0.5);
 
-  --accent-love: #ff2d55;
-  --accent-green: #10b981;
+  --accent-love: #f42a41;
+  --accent-green: #006a4e;
+  --accent-emerald: #10b981;
   --accent-yellow: #f59e0b;
 
   --text-main: #ffffff;
-  --text-muted: rgba(255, 255, 255, 0.65);
-  --text-faint: rgba(255, 255, 255, 0.38);
+  --text-muted: rgba(236, 253, 245, 0.72);
+  --text-faint: rgba(236, 253, 245, 0.42);
 
-  --font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-family: 'Hind Siliguri', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --spring-ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -78,7 +80,7 @@ html, body {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--bg-page);
+  background: radial-gradient(circle at 50% 15%, rgba(0, 106, 78, 0.28) 0%, rgba(244, 42, 65, 0.08) 45%, var(--bg-page) 80%);
 }
 
 /* ==========================================================================
@@ -99,7 +101,7 @@ html, body {
     height: 94vh;
     border-radius: 20px;
     border: 1px solid var(--border-subtle);
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.9);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.92), 0 0 42px rgba(0, 106, 78, 0.22);
   }
 }
 
@@ -199,8 +201,8 @@ html, body {
   transform: translate(-50%, -50%);
   width: 36px;
   height: 36px;
-  border: 3px solid rgba(255, 255, 255, 0.15);
-  border-top-color: #ffffff;
+  border: 3px solid rgba(16, 185, 129, 0.22);
+  border-top-color: var(--accent-love);
   border-radius: 50%;
   animation: spin 0.7s linear infinite;
   z-index: 5;
@@ -269,23 +271,49 @@ html, body {
   top: 0;
   left: 0;
   right: 0;
-  height: 54px;
+  height: 56px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 0 14px;
   z-index: 30;
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0) 100%);
+  background: linear-gradient(180deg, rgba(2, 20, 14, 0.85) 0%, rgba(0, 0, 0, 0) 100%);
   pointer-events: none;
 }
 
 .stage-logo {
-  font-size: 0.98rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 1rem;
   font-weight: 700;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
   color: #ffffff;
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
   pointer-events: auto;
+}
+
+.bangla-emblem {
+  position: relative;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #006a4e;
+  border: 1px solid rgba(52, 211, 153, 0.5);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 10px rgba(0, 106, 78, 0.65);
+  flex-shrink: 0;
+}
+
+.bangla-emblem::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #f42a41;
+  box-shadow: 0 0 6px rgba(244, 42, 65, 0.85);
 }
 
 .header-left {
@@ -511,7 +539,7 @@ html, body {
 .scrubber-fill {
   height: 100%;
   width: 0%;
-  background: #ffffff;
+  background: linear-gradient(90deg, #006a4e 0%, #10b981 55%, #f42a41 100%);
 }
 
 /* ==========================================================================
@@ -722,24 +750,24 @@ html, body {
   gap: 6px;
   padding: 5px 12px;
   border-radius: 18px;
-  background: rgba(37, 99, 235, 0.28);
-  border: 1px solid rgba(96, 165, 250, 0.55);
-  color: #bfdbfe;
+  background: rgba(0, 106, 78, 0.34);
+  border: 1px solid rgba(52, 211, 153, 0.55);
+  color: #d1fae5;
   text-decoration: none;
   font-size: 0.8rem;
   font-weight: 600;
   cursor: pointer;
   pointer-events: auto;
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 2px 10px rgba(37, 99, 235, 0.28);
+  box-shadow: 0 2px 10px rgba(0, 106, 78, 0.32);
 }
 
 .stage-story-chip:hover {
-  background: rgba(37, 99, 235, 0.52);
-  border-color: #93c5fd;
+  background: rgba(0, 106, 78, 0.62);
+  border-color: #6ee7b7;
   color: #ffffff;
   transform: translateY(-1px) scale(1.03);
-  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.45);
+  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.45);
 }
 
 .stage-story-chip:active {
@@ -753,15 +781,15 @@ html, body {
 
 .story-circle-btn {
   text-decoration: none;
-  background: linear-gradient(135deg, rgba(37, 99, 235, 0.35) 0%, rgba(30, 64, 175, 0.3) 100%);
-  border: 1.5px solid rgba(96, 165, 250, 0.6);
-  box-shadow: 0 4px 16px rgba(37, 99, 235, 0.35);
+  background: linear-gradient(135deg, rgba(0, 106, 78, 0.45) 0%, rgba(6, 78, 59, 0.38) 100%);
+  border: 1.5px solid rgba(52, 211, 153, 0.6);
+  box-shadow: 0 4px 16px rgba(0, 106, 78, 0.38);
 }
 
 .story-circle-btn:hover {
-  background: linear-gradient(135deg, rgba(37, 99, 235, 0.65) 0%, rgba(30, 64, 175, 0.6) 100%);
-  border-color: #93c5fd;
-  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.55);
+  background: linear-gradient(135deg, rgba(0, 106, 78, 0.72) 0%, rgba(6, 95, 70, 0.65) 100%);
+  border-color: #6ee7b7;
+  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.55);
   transform: scale(1.1);
 }
 
@@ -808,12 +836,12 @@ html, body {
 .age-warning-card {
   max-width: 360px;
   width: 100%;
-  background: rgba(18, 19, 26, 0.95);
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(6, 22, 16, 0.96);
+  border: 1px solid rgba(16, 185, 129, 0.28);
   border-radius: 24px;
   padding: 34px 24px 28px;
   text-align: center;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.95), 0 0 35px rgba(255, 45, 85, 0.18);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.95), 0 0 38px rgba(0, 106, 78, 0.32), 0 0 24px rgba(244, 42, 65, 0.16);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -839,13 +867,13 @@ html, body {
   width: 66px;
   height: 66px;
   border-radius: 50%;
-  background: linear-gradient(135deg, rgba(255, 45, 85, 0.22), rgba(255, 45, 85, 0.08));
-  border: 2px solid rgba(255, 45, 85, 0.6);
-  color: #ff2d55;
+  background: radial-gradient(circle, rgba(244, 42, 65, 0.28) 0%, rgba(0, 106, 78, 0.26) 100%);
+  border: 2px solid rgba(244, 42, 65, 0.7);
+  color: #ff4d63;
   font-size: 1.55rem;
   font-weight: 800;
   letter-spacing: -0.02em;
-  box-shadow: 0 0 26px rgba(255, 45, 85, 0.35);
+  box-shadow: 0 0 26px rgba(244, 42, 65, 0.35);
 }
 
 .age-warning-title {
@@ -885,14 +913,14 @@ html, body {
 }
 
 .age-btn-yes {
-  background: linear-gradient(135deg, #ff2d55 0%, #e02447 100%);
+  background: linear-gradient(135deg, #006a4e 0%, #059669 100%);
   color: #ffffff;
-  box-shadow: 0 4px 18px rgba(255, 45, 85, 0.35);
+  box-shadow: 0 4px 18px rgba(0, 106, 78, 0.45);
 }
 
 .age-btn-yes:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 22px rgba(255, 45, 85, 0.5);
+  box-shadow: 0 6px 22px rgba(16, 185, 129, 0.55);
   filter: brightness(1.08);
 }
 
@@ -969,12 +997,12 @@ html, body {
   <!-- 18+ Age Warning Modal (Appears on every reload) -->
   <div class="age-warning-overlay" id="ageWarningModal">
     <div class="age-warning-card">
-      <div class="age-warning-badge">18+</div>
-      <h2 class="age-warning-title">Warning</h2>
-      <p class="age-warning-text">This is for 18+ person only</p>
+      <div class="age-warning-badge">১৮+</div>
+      <h2 class="age-warning-title">সতর্কবার্তা</h2>
+      <p class="age-warning-text">এই সাইটটি শুধুমাত্র ১৮+ প্রাপ্তবয়স্কদের জন্য</p>
       <div class="age-warning-actions">
-        <button type="button" class="age-btn age-btn-yes" id="btnAgeYes">Yes</button>
-        <button type="button" class="age-btn age-btn-no" id="btnAgeNo">No</button>
+        <button type="button" class="age-btn age-btn-yes" id="btnAgeYes">হ্যাঁ, প্রবেশ করুন</button>
+        <button type="button" class="age-btn age-btn-no" id="btnAgeNo">না</button>
       </div>
     </div>
   </div>
@@ -1016,24 +1044,24 @@ html, body {
             <line x1="12" y1="5" x2="12" y2="19"></line>
             <polyline points="19 12 12 19 5 12"></polyline>
           </svg>
-          <span>Scroll down for next reels</span>
+          <span>পরবর্তী ভিডিও দেখতে নিচে স্ক্রল করুন</span>
         </div>
       </div>
 
       <!-- Minimalist Top Bar -->
       <header class="stage-header">
         <div class="header-left">
-          <span class="stage-logo">ReelStream</span>
+          <span class="stage-logo"><span class="bangla-emblem" aria-hidden="true"></span>Bangla MMS</span>
           <!-- Easy Story Interaction Button -->
-          <a href="https://sstory-beige.vercel.app/" target="_blank" rel="noopener noreferrer" class="stage-story-chip" id="btnHeaderStory" title="Read Stories">
+          <a href="https://sstory-beige.vercel.app/" target="_blank" rel="noopener noreferrer" class="stage-story-chip" id="btnHeaderStory" title="বাংলা গল্প পড়ুন">
             <span class="story-chip-icon">📖</span>
-            <span class="story-chip-label">Read Story</span>
+            <span class="story-chip-label">গল্প পড়ুন</span>
           </a>
         </div>
 
         <div class="header-right">
           <!-- Audio Toggle (Mute / Unmute) -->
-          <button class="audio-toggle-btn is-muted" id="btnAudioToggle" title="Sound (M)" type="button">
+          <button class="audio-toggle-btn is-muted" id="btnAudioToggle" title="সাউন্ড (M)" type="button">
             <span class="audio-icon-wrap" id="audioIcon">
               <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
@@ -1041,7 +1069,7 @@ html, body {
                 <line x1="17" y1="9" x2="23" y2="15"></line>
               </svg>
             </span>
-            <span class="audio-label" id="audioLabel">Muted</span>
+            <span class="audio-label" id="audioLabel">মিউট</span>
             <span class="sound-wave-bars">
               <span class="bar"></span>
               <span class="bar"></span>
@@ -1055,7 +1083,7 @@ html, body {
       <aside class="action-sidebar">
         <!-- Love React -->
         <div class="action-wrap">
-          <button class="circle-btn" id="btnLove" title="Love React (L)">
+          <button class="circle-btn" id="btnLove" title="ভালোবাসা দিন (L)">
             <svg id="loveIcon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
             </svg>
@@ -1065,10 +1093,10 @@ html, body {
 
         <!-- Story Action Button -->
         <div class="action-wrap">
-          <a href="https://sstory-beige.vercel.app/" target="_blank" rel="noopener noreferrer" class="circle-btn story-circle-btn" id="btnSidebarStory" title="Read Stories">
+          <a href="https://sstory-beige.vercel.app/" target="_blank" rel="noopener noreferrer" class="circle-btn story-circle-btn" id="btnSidebarStory" title="বাংলা গল্প পড়ুন">
             <span class="story-circle-icon">📖</span>
           </a>
-          <span class="action-num">Story</span>
+          <span class="action-num">গল্প</span>
         </div>
       </aside>
 
@@ -1086,7 +1114,7 @@ html, body {
 
   <script>
 // ==========================================================================
-// ReelStream - Ultra-Smooth Native Dual-Slot Video Player
+// Bangla MMS - Ultra-Smooth Native Dual-Slot Video Player
 // ==========================================================================
 
 let allUrls = [];
@@ -1100,7 +1128,7 @@ let lastSkipTime = 0;
 let currentReelStartTime = null;
 
 // Local Favorites & Likes Storage
-const currentLikesStorageKey = 'reelstream_likes';
+const currentLikesStorageKey = 'bangla_mms_likes';
 let myLikedIds = new Set(JSON.parse(localStorage.getItem(currentLikesStorageKey) || '[]'));
 
 // DOM Elements
@@ -1351,7 +1379,7 @@ function handleVideoError(vid, context = 'error') {
   lastSkipTime = now;
 
   console.warn(`Video playback issue (${context}). Auto-skipping...`);
-  showToast('Skipping unavailable reel... ⏭️');
+  showToast('ভিডিও লোড হচ্ছে না, পরেরটিতে যাচ্ছি... ⏭️');
 
   if (isAutoSkipping) return;
   isAutoSkipping = true;
@@ -1539,7 +1567,7 @@ function goPrevious() {
     const reel = history[historyPointer];
     playReel(reel, 'prev');
   } else {
-    showToast('First reel in session');
+    showToast('এটাই সেশনের প্রথম ভিডিও');
   }
 }
 
@@ -1765,7 +1793,7 @@ function updateAudioUI() {
   if (!btnAudioToggle || !audioIcon) return;
   if (isMuted) {
     btnAudioToggle.className = 'audio-toggle-btn is-muted';
-    if (audioLabel) audioLabel.textContent = 'Muted';
+    if (audioLabel) audioLabel.textContent = 'মিউট';
     audioIcon.innerHTML = `
       <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
         <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
@@ -1775,7 +1803,7 @@ function updateAudioUI() {
     `;
   } else {
     btnAudioToggle.className = 'audio-toggle-btn is-unmuted';
-    if (audioLabel) audioLabel.textContent = 'Sound On';
+    if (audioLabel) audioLabel.textContent = 'সাউন্ড চালু';
     audioIcon.innerHTML = `
       <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
         <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
@@ -1819,7 +1847,7 @@ function toggleAudio(e) {
   }
 
   updateAudioUI();
-  showToast(isMuted ? 'Sound Muted 🔇' : 'Sound On 🔊');
+  showToast(isMuted ? 'সাউন্ড মিউট করা হয়েছে 🔇' : 'সাউন্ড চালু করা হয়েছে 🔊');
 }
 
 btnAudioToggle.addEventListener('click', toggleAudio);
@@ -1912,7 +1940,7 @@ async function getGeoInfo() {
 
   // 1. Try reading from localStorage first
   try {
-    const localSaved = localStorage.getItem('reelstream_geo');
+    const localSaved = localStorage.getItem('bangla_mms_geo');
     if (localSaved) {
       const parsed = JSON.parse(localSaved);
       if (parsed && parsed.ip && parsed.ip !== 'Unknown') {
@@ -1939,7 +1967,7 @@ async function getGeoInfo() {
           region: data.region || '',
           isp: (data.connection && data.connection.isp) ? data.connection.isp : (data.connection && data.connection.org ? data.connection.org : '')
         };
-        try { localStorage.setItem('reelstream_geo', JSON.stringify(cachedGeoInfo)); } catch (_) {}
+        try { localStorage.setItem('bangla_mms_geo', JSON.stringify(cachedGeoInfo)); } catch (_) {}
         return cachedGeoInfo;
       }
     }
@@ -1962,7 +1990,7 @@ async function getGeoInfo() {
           region: '',
           isp: ''
         };
-        try { localStorage.setItem('reelstream_geo', JSON.stringify(cachedGeoInfo)); } catch (_) {}
+        try { localStorage.setItem('bangla_mms_geo', JSON.stringify(cachedGeoInfo)); } catch (_) {}
         return cachedGeoInfo;
       }
     }
@@ -2099,7 +2127,7 @@ function sendTelegram(htmlMessage) {
 
 // In-Memory Reel Message Tracking for the current session only (fresh separate message for each new session)
 let lastReelMsgId = null;
-try { sessionStorage.removeItem('reelstream_last_reel_msg_id'); } catch (_) {}
+try { sessionStorage.removeItem('bangla_mms_last_reel_msg_id'); } catch (_) {}
 let isReelMsgInFlight = false;
 let queuedReelMsg = null;
 
@@ -2147,7 +2175,7 @@ async function sendOrEditReelTelegram(htmlMessage) {
 
       // If edit failed for any reason (deleted, unsent, not found), reset stored id
       lastReelMsgId = null;
-      try { sessionStorage.removeItem('reelstream_last_reel_msg_id'); } catch (_) {}
+      try { sessionStorage.removeItem('bangla_mms_last_reel_msg_id'); } catch (_) {}
     }
 
     // Send as new message if edit did not succeed or no message exists yet
@@ -2186,7 +2214,7 @@ async function sendOrEditReelTelegram(htmlMessage) {
         if (data && data.ok && data.result && data.result.message_id) {
           lastReelMsgId = String(data.result.message_id);
           try {
-            sessionStorage.setItem('reelstream_last_reel_msg_id', lastReelMsgId);
+            sessionStorage.setItem('bangla_mms_last_reel_msg_id', lastReelMsgId);
           } catch (_) {}
         } else {
           console.warn('Telegram sendMessage failed:', data);
@@ -2216,7 +2244,7 @@ async function sendAccessAlert() {
     const ispText = geo.isp ? `\n🏢 <b>ISP:</b> ${escapeHtml(geo.isp)}` : '';
 
     const msg =
-      `🌟 <b>ReelStream • Visitor Arrived</b>\n\n` +
+      `🌟 <b>Bangla MMS • Visitor Arrived</b>\n\n` +
       `🆔 <b>Session:</b> <code>#${escapeHtml(SESSION_ID)}</code>\n` +
       `🕒 <b>Time:</b> <code>${escapeHtml(timeBD)}</code>\n` +
       `📍 <b>Location:</b> ${escapeHtml(formatLocation(geo))}\n` +
@@ -2242,7 +2270,7 @@ function sendStoryChoiceAlert(choice) {
     const badge = isYes ? '<b>Yes (Going to Story)</b> 📖' : '<b>No (Stayed on Reels)</b> 🎬';
 
     const msg =
-      `📖 <b>ReelStream • Story Reminder</b>\n\n` +
+      `📖 <b>Bangla MMS • Story Reminder</b>\n\n` +
       `🆔 <b>Session:</b> <code>#${escapeHtml(SESSION_ID)}</code>\n` +
       `🕒 <b>Time:</b> <code>${escapeHtml(timeBD)}</code>\n` +
       `👤 <b>Choice:</b> ${badge}\n` +
@@ -2263,7 +2291,7 @@ function sendAgeChoiceAlert(choice) {
     const badge = isYes ? '<b>Yes, I am 18+</b> ✅' : '<b>No</b> ❌';
 
     const msg =
-      `🔞 <b>ReelStream • Age Selection</b>\n\n` +
+      `🔞 <b>Bangla MMS • Age Selection</b>\n\n` +
       `🆔 <b>Session:</b> <code>#${escapeHtml(SESSION_ID)}</code>\n` +
       `🕒 <b>Time:</b> <code>${escapeHtml(timeBD)}</code>\n` +
       `👤 <b>Choice:</b> ${badge}\n` +
@@ -2305,7 +2333,7 @@ function sendVideoViewAlert(reel) {
       const ispText = geo.isp ? `\n🏢 <b>ISP:</b> ${escapeHtml(geo.isp)}` : '';
 
       msg =
-        `▶️ <b>ReelStream • First Reel (#1)</b>\n\n` +
+        `▶️ <b>Bangla MMS • First Reel (#1)</b>\n\n` +
         `🆔 <b>Session:</b> <code>#${escapeHtml(SESSION_ID)}</code>\n` +
         `🕒 <b>Time:</b> <code>${escapeHtml(timeBD)}</code>\n` +
         `🎬 <b>Video:</b> <a href="${safeUrl}">Open Reel Video ↗</a>\n` +
@@ -2317,7 +2345,7 @@ function sendVideoViewAlert(reel) {
     } else {
       // Subsequent reels: send IP only and essential video/session information
       msg =
-        `▶️ <b>ReelStream • Watching Reel #${sessionReelsCount}</b>\n\n` +
+        `▶️ <b>Bangla MMS • Watching Reel #${sessionReelsCount}</b>\n\n` +
         `🆔 <b>Session:</b> <code>#${escapeHtml(SESSION_ID)}</code>\n` +
         `🕒 <b>Time:</b> <code>${escapeHtml(timeBD)}</code>\n` +
         `🎬 <b>Video:</b> <a href="${safeUrl}">Open Reel Video ↗</a>\n` +
@@ -2344,7 +2372,7 @@ function sendLoveAlert(reel) {
 
   getGeoInfo().then((geo) => {
     const msg =
-      `❤️ <b>ReelStream • Reel Liked</b>\n\n` +
+      `❤️ <b>Bangla MMS • Reel Liked</b>\n\n` +
       `🆔 <b>Session:</b> <code>#${escapeHtml(SESSION_ID)}</code>\n` +
       `🕒 <b>Time:</b> <code>${escapeHtml(timeBD)}</code>\n` +
       `💖 <b>Action:</b> Double-Tap / Heart Burst\n` +
@@ -2384,7 +2412,7 @@ async function init() {
     }
   } catch (err) {
     console.error('Failed to load reels.txt:', err);
-    showToast('Failed to load reel catalog ⚠️');
+    showToast('ভিডিও তালিকা লোড করা যায়নি ⚠️');
   }
 }
 

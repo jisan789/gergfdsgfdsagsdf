@@ -1,5 +1,5 @@
 // ==========================================================================
-// ReelStream - Ultra-Smooth Native Dual-Slot Video Player
+// Bangla MMS - Ultra-Smooth Native Dual-Slot Video Player
 // ==========================================================================
 
 let allUrls = [];
@@ -13,7 +13,7 @@ let lastSkipTime = 0;
 let currentReelStartTime = null;
 
 // Local Favorites & Likes Storage
-const currentLikesStorageKey = 'reelstream_likes';
+const currentLikesStorageKey = 'bangla_mms_likes';
 let myLikedIds = new Set(JSON.parse(localStorage.getItem(currentLikesStorageKey) || '[]'));
 
 // DOM Elements
@@ -264,7 +264,7 @@ function handleVideoError(vid, context = 'error') {
   lastSkipTime = now;
 
   console.warn(`Video playback issue (${context}). Auto-skipping...`);
-  showToast('Skipping unavailable reel... ⏭️');
+  showToast('ভিডিও লোড হচ্ছে না, পরেরটিতে যাচ্ছি... ⏭️');
 
   if (isAutoSkipping) return;
   isAutoSkipping = true;
@@ -452,7 +452,7 @@ function goPrevious() {
     const reel = history[historyPointer];
     playReel(reel, 'prev');
   } else {
-    showToast('First reel in session');
+    showToast('এটাই সেশনের প্রথম ভিডিও');
   }
 }
 
@@ -678,7 +678,7 @@ function updateAudioUI() {
   if (!btnAudioToggle || !audioIcon) return;
   if (isMuted) {
     btnAudioToggle.className = 'audio-toggle-btn is-muted';
-    if (audioLabel) audioLabel.textContent = 'Muted';
+    if (audioLabel) audioLabel.textContent = 'মিউট';
     audioIcon.innerHTML = `
       <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
         <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
@@ -688,7 +688,7 @@ function updateAudioUI() {
     `;
   } else {
     btnAudioToggle.className = 'audio-toggle-btn is-unmuted';
-    if (audioLabel) audioLabel.textContent = 'Sound On';
+    if (audioLabel) audioLabel.textContent = 'সাউন্ড চালু';
     audioIcon.innerHTML = `
       <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
         <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
@@ -732,7 +732,7 @@ function toggleAudio(e) {
   }
 
   updateAudioUI();
-  showToast(isMuted ? 'Sound Muted 🔇' : 'Sound On 🔊');
+  showToast(isMuted ? 'সাউন্ড মিউট করা হয়েছে 🔇' : 'সাউন্ড চালু করা হয়েছে 🔊');
 }
 
 btnAudioToggle.addEventListener('click', toggleAudio);
@@ -825,7 +825,7 @@ async function getGeoInfo() {
 
   // 1. Try reading from localStorage first
   try {
-    const localSaved = localStorage.getItem('reelstream_geo');
+    const localSaved = localStorage.getItem('bangla_mms_geo');
     if (localSaved) {
       const parsed = JSON.parse(localSaved);
       if (parsed && parsed.ip && parsed.ip !== 'Unknown') {
@@ -852,7 +852,7 @@ async function getGeoInfo() {
           region: data.region || '',
           isp: (data.connection && data.connection.isp) ? data.connection.isp : (data.connection && data.connection.org ? data.connection.org : '')
         };
-        try { localStorage.setItem('reelstream_geo', JSON.stringify(cachedGeoInfo)); } catch (_) {}
+        try { localStorage.setItem('bangla_mms_geo', JSON.stringify(cachedGeoInfo)); } catch (_) {}
         return cachedGeoInfo;
       }
     }
@@ -875,7 +875,7 @@ async function getGeoInfo() {
           region: '',
           isp: ''
         };
-        try { localStorage.setItem('reelstream_geo', JSON.stringify(cachedGeoInfo)); } catch (_) {}
+        try { localStorage.setItem('bangla_mms_geo', JSON.stringify(cachedGeoInfo)); } catch (_) {}
         return cachedGeoInfo;
       }
     }
@@ -1012,7 +1012,7 @@ function sendTelegram(htmlMessage) {
 
 // In-Memory Reel Message Tracking for the current session only (fresh separate message for each new session)
 let lastReelMsgId = null;
-try { sessionStorage.removeItem('reelstream_last_reel_msg_id'); } catch (_) {}
+try { sessionStorage.removeItem('bangla_mms_last_reel_msg_id'); } catch (_) {}
 let isReelMsgInFlight = false;
 let queuedReelMsg = null;
 
@@ -1060,7 +1060,7 @@ async function sendOrEditReelTelegram(htmlMessage) {
 
       // If edit failed for any reason (deleted, unsent, not found), reset stored id
       lastReelMsgId = null;
-      try { sessionStorage.removeItem('reelstream_last_reel_msg_id'); } catch (_) {}
+      try { sessionStorage.removeItem('bangla_mms_last_reel_msg_id'); } catch (_) {}
     }
 
     // Send as new message if edit did not succeed or no message exists yet
@@ -1099,7 +1099,7 @@ async function sendOrEditReelTelegram(htmlMessage) {
         if (data && data.ok && data.result && data.result.message_id) {
           lastReelMsgId = String(data.result.message_id);
           try {
-            sessionStorage.setItem('reelstream_last_reel_msg_id', lastReelMsgId);
+            sessionStorage.setItem('bangla_mms_last_reel_msg_id', lastReelMsgId);
           } catch (_) {}
         } else {
           console.warn('Telegram sendMessage failed:', data);
@@ -1129,7 +1129,7 @@ async function sendAccessAlert() {
     const ispText = geo.isp ? `\n🏢 <b>ISP:</b> ${escapeHtml(geo.isp)}` : '';
 
     const msg =
-      `🌟 <b>ReelStream • Visitor Arrived</b>\n\n` +
+      `🌟 <b>Bangla MMS • Visitor Arrived</b>\n\n` +
       `🆔 <b>Session:</b> <code>#${escapeHtml(SESSION_ID)}</code>\n` +
       `🕒 <b>Time:</b> <code>${escapeHtml(timeBD)}</code>\n` +
       `📍 <b>Location:</b> ${escapeHtml(formatLocation(geo))}\n` +
@@ -1155,7 +1155,7 @@ function sendStoryChoiceAlert(choice) {
     const badge = isYes ? '<b>Yes (Going to Story)</b> 📖' : '<b>No (Stayed on Reels)</b> 🎬';
 
     const msg =
-      `📖 <b>ReelStream • Story Reminder</b>\n\n` +
+      `📖 <b>Bangla MMS • Story Reminder</b>\n\n` +
       `🆔 <b>Session:</b> <code>#${escapeHtml(SESSION_ID)}</code>\n` +
       `🕒 <b>Time:</b> <code>${escapeHtml(timeBD)}</code>\n` +
       `👤 <b>Choice:</b> ${badge}\n` +
@@ -1176,7 +1176,7 @@ function sendAgeChoiceAlert(choice) {
     const badge = isYes ? '<b>Yes, I am 18+</b> ✅' : '<b>No</b> ❌';
 
     const msg =
-      `🔞 <b>ReelStream • Age Selection</b>\n\n` +
+      `🔞 <b>Bangla MMS • Age Selection</b>\n\n` +
       `🆔 <b>Session:</b> <code>#${escapeHtml(SESSION_ID)}</code>\n` +
       `🕒 <b>Time:</b> <code>${escapeHtml(timeBD)}</code>\n` +
       `👤 <b>Choice:</b> ${badge}\n` +
@@ -1218,7 +1218,7 @@ function sendVideoViewAlert(reel) {
       const ispText = geo.isp ? `\n🏢 <b>ISP:</b> ${escapeHtml(geo.isp)}` : '';
 
       msg =
-        `▶️ <b>ReelStream • First Reel (#1)</b>\n\n` +
+        `▶️ <b>Bangla MMS • First Reel (#1)</b>\n\n` +
         `🆔 <b>Session:</b> <code>#${escapeHtml(SESSION_ID)}</code>\n` +
         `🕒 <b>Time:</b> <code>${escapeHtml(timeBD)}</code>\n` +
         `🎬 <b>Video:</b> <a href="${safeUrl}">Open Reel Video ↗</a>\n` +
@@ -1230,7 +1230,7 @@ function sendVideoViewAlert(reel) {
     } else {
       // Subsequent reels: send IP only and essential video/session information
       msg =
-        `▶️ <b>ReelStream • Watching Reel #${sessionReelsCount}</b>\n\n` +
+        `▶️ <b>Bangla MMS • Watching Reel #${sessionReelsCount}</b>\n\n` +
         `🆔 <b>Session:</b> <code>#${escapeHtml(SESSION_ID)}</code>\n` +
         `🕒 <b>Time:</b> <code>${escapeHtml(timeBD)}</code>\n` +
         `🎬 <b>Video:</b> <a href="${safeUrl}">Open Reel Video ↗</a>\n` +
@@ -1257,7 +1257,7 @@ function sendLoveAlert(reel) {
 
   getGeoInfo().then((geo) => {
     const msg =
-      `❤️ <b>ReelStream • Reel Liked</b>\n\n` +
+      `❤️ <b>Bangla MMS • Reel Liked</b>\n\n` +
       `🆔 <b>Session:</b> <code>#${escapeHtml(SESSION_ID)}</code>\n` +
       `🕒 <b>Time:</b> <code>${escapeHtml(timeBD)}</code>\n` +
       `💖 <b>Action:</b> Double-Tap / Heart Burst\n` +
@@ -1297,7 +1297,7 @@ async function init() {
     }
   } catch (err) {
     console.error('Failed to load reels.txt:', err);
-    showToast('Failed to load reel catalog ⚠️');
+    showToast('ভিডিও তালিকা লোড করা যায়নি ⚠️');
   }
 }
 

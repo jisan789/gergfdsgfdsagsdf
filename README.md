@@ -1,4 +1,4 @@
-# 🎬 ReelStream — Minimalist Smooth Reel Video Player
+# 🎬 Bangla MMS — Minimalist Smooth Bangla Reel Video Player
 
 A sleek, responsive, zero-flicker vertical video player for streaming random reels with native dual-slot transitions and finger-drag physics.
 
