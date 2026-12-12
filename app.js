@@ -39,6 +39,7 @@ const heartBurst = document.getElementById('heartBurst');
 const btnAudioToggle = document.getElementById('btnAudioToggle');
 const audioIcon = document.getElementById('audioIcon');
 const audioLabel = document.getElementById('audioLabel');
+const btnFullscreen = document.getElementById('btnFullscreen');
 
 const btnLove = document.getElementById('btnLove');
 const loveIcon = document.getElementById('loveIcon');
@@ -65,6 +66,12 @@ function getActiveVideo() {
 
 function getInactiveVideo() {
   return activeSlotIndex === 0 ? videoB : videoA;
+}
+
+// Match desktop stage width to video orientation without zooming or cropping
+function updateStageOrientation(vid) {
+  if (!playerStage || !vid || !vid.videoWidth || !vid.videoHeight) return;
+  playerStage.classList.toggle('is-landscape', vid.videoWidth > vid.videoHeight);
 }
 
 let hasUserInteractedWithStoryReminder = false;
@@ -305,6 +312,7 @@ function playReel(reel, direction = null) {
 
     activeVid.src = reel.url;
     activeVid.muted = isMuted;
+    updateStageOrientation(activeVid);
 
     const playPromise = activeVid.play();
     if (playPromise !== undefined) {
@@ -338,6 +346,7 @@ function playReel(reel, direction = null) {
   }
   incomingVideo.muted = isMuted;
   incomingVideo.currentTime = 0;
+  updateStageOrientation(incomingVideo);
 
   // Reset classes and inline styles before starting animation
   incomingSlot.classList.remove('is-animating', 'slide-in-center', 'slide-out-top', 'slide-out-bottom');
@@ -404,6 +413,7 @@ function playReel(reel, direction = null) {
     // Swap active slot pointer
     activeSlotIndex = 1 - activeSlotIndex;
     isTransitioning = false;
+    updateStageOrientation(getActiveVideo());
 
     centerIndicator.classList.remove('active');
     updateSideRailUI(reel);
@@ -641,6 +651,9 @@ window.addEventListener('wheel', (e) => {
 
 // Video Buffering & Scrubbing on Both Elements
 [videoA, videoB].forEach((vid) => {
+  vid.addEventListener('loadedmetadata', () => {
+    if (vid === getActiveVideo()) updateStageOrientation(vid);
+  });
   vid.addEventListener('waiting', () => {
     if (vid === getActiveVideo()) stageSpinner.style.opacity = '1';
   });
@@ -742,6 +755,60 @@ btnAudioToggle.addEventListener('touchend', (e) => {
   toggleAudio();
 });
 
+// Fullscreen Toggle
+function updateFullscreenUI() {
+  if (!btnFullscreen) return;
+  const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
+  btnFullscreen.innerHTML = isFs
+    ? `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="4 14 10 14 10 20"></polyline>
+        <polyline points="20 10 14 10 14 4"></polyline>
+        <line x1="14" y1="10" x2="21" y2="3"></line>
+        <line x1="3" y1="21" x2="10" y2="14"></line>
+      </svg>`
+    : `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 3 21 3 21 9"></polyline>
+        <polyline points="9 21 3 21 3 15"></polyline>
+        <line x1="21" y1="3" x2="14" y2="10"></line>
+        <line x1="3" y1="21" x2="10" y2="14"></line>
+      </svg>`;
+}
+
+function toggleFullscreen(e) {
+  if (isAnyModalActive()) return;
+  if (e) {
+    e.preventDefault();
+    e.stopPropagation();
+  }
+  const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+  if (fsEl) {
+    if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
+    else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+    return;
+  }
+  if (playerStage.requestFullscreen) {
+    playerStage.requestFullscreen().catch(() => {});
+  } else if (playerStage.webkitRequestFullscreen) {
+    playerStage.webkitRequestFullscreen();
+  } else {
+    const activeVid = getActiveVideo();
+    if (activeVid && activeVid.webkitEnterFullscreen) {
+      activeVid.webkitEnterFullscreen();
+    }
+  }
+}
+
+if (btnFullscreen) {
+  btnFullscreen.addEventListener('click', toggleFullscreen);
+  btnFullscreen.addEventListener('touchend', (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    toggleFullscreen();
+  });
+}
+document.addEventListener('fullscreenchange', updateFullscreenUI);
+document.addEventListener('webkitfullscreenchange', updateFullscreenUI);
+
 // Keyboard Navigation
 window.addEventListener('keydown', (e) => {
   if (isAnyModalActive()) return;
@@ -764,6 +831,8 @@ window.addEventListener('keydown', (e) => {
     }
   } else if (key === 'm') {
     toggleAudio();
+  } else if (key === 'f') {
+    toggleFullscreen();
   } else if (key === 'l') {
     toggleLove();
   }

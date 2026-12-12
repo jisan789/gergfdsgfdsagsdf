@@ -89,20 +89,37 @@ html, body {
 .player-stage {
   position: relative;
   width: 100%;
-  max-width: 440px;
+  max-width: 100%;
   height: 100%;
   background: var(--bg-stage);
   overflow: hidden;
   touch-action: pan-x;
+  transition: max-width 0.35s var(--spring-ease);
 }
 
 @media (min-width: 640px) {
   .player-stage {
+    max-width: 440px;
     height: 94vh;
     border-radius: 20px;
     border: 1px solid var(--border-subtle);
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.92), 0 0 42px rgba(0, 106, 78, 0.22);
   }
+
+  .player-stage.is-landscape {
+    max-width: min(94vw, 960px);
+  }
+}
+
+.player-stage:fullscreen,
+.player-stage:-webkit-full-screen {
+  width: 100vw;
+  max-width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  border-radius: 0;
+  border: none;
+  box-shadow: none;
 }
 
 /* ==========================================================================
@@ -186,7 +203,7 @@ html, body {
 .reel-video {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   background: #000;
   cursor: pointer;
   display: block;
@@ -370,6 +387,45 @@ html, body {
 }
 
 .audio-toggle-btn:active {
+  transform: scale(0.93);
+}
+
+.fullscreen-toggle-btn {
+  position: relative;
+  z-index: 50;
+  pointer-events: auto !important;
+  touch-action: manipulation;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(18, 20, 26, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: rgba(255, 255, 255, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+  transition: transform 0.18s var(--spring-ease),
+              background 0.2s ease,
+              border-color 0.2s ease,
+              color 0.2s ease;
+}
+
+.fullscreen-toggle-btn * {
+  pointer-events: none;
+}
+
+.fullscreen-toggle-btn:hover {
+  transform: scale(1.06);
+  background: rgba(0, 106, 78, 0.5);
+  border-color: rgba(52, 211, 153, 0.55);
+  color: #ffffff;
+}
+
+.fullscreen-toggle-btn:active {
   transform: scale(0.93);
 }
 
@@ -1076,6 +1132,16 @@ html, body {
               <span class="bar"></span>
             </span>
           </button>
+
+          <!-- Fullscreen Toggle -->
+          <button class="fullscreen-toggle-btn" id="btnFullscreen" title="ফুলস্ক্রিন (F)" type="button" aria-label="ফুলস্ক্রিন">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <polyline points="9 21 3 21 3 15"></polyline>
+              <line x1="21" y1="3" x2="14" y2="10"></line>
+              <line x1="3" y1="21" x2="10" y2="14"></line>
+            </svg>
+          </button>
         </div>
       </header>
 
@@ -1154,6 +1220,7 @@ const heartBurst = document.getElementById('heartBurst');
 const btnAudioToggle = document.getElementById('btnAudioToggle');
 const audioIcon = document.getElementById('audioIcon');
 const audioLabel = document.getElementById('audioLabel');
+const btnFullscreen = document.getElementById('btnFullscreen');
 
 const btnLove = document.getElementById('btnLove');
 const loveIcon = document.getElementById('loveIcon');
@@ -1180,6 +1247,12 @@ function getActiveVideo() {
 
 function getInactiveVideo() {
   return activeSlotIndex === 0 ? videoB : videoA;
+}
+
+// Match desktop stage width to video orientation without zooming or cropping
+function updateStageOrientation(vid) {
+  if (!playerStage || !vid || !vid.videoWidth || !vid.videoHeight) return;
+  playerStage.classList.toggle('is-landscape', vid.videoWidth > vid.videoHeight);
 }
 
 let hasUserInteractedWithStoryReminder = false;
@@ -1420,6 +1493,7 @@ function playReel(reel, direction = null) {
 
     activeVid.src = reel.url;
     activeVid.muted = isMuted;
+    updateStageOrientation(activeVid);
 
     const playPromise = activeVid.play();
     if (playPromise !== undefined) {
@@ -1453,6 +1527,7 @@ function playReel(reel, direction = null) {
   }
   incomingVideo.muted = isMuted;
   incomingVideo.currentTime = 0;
+  updateStageOrientation(incomingVideo);
 
   // Reset classes and inline styles before starting animation
   incomingSlot.classList.remove('is-animating', 'slide-in-center', 'slide-out-top', 'slide-out-bottom');
@@ -1519,6 +1594,7 @@ function playReel(reel, direction = null) {
     // Swap active slot pointer
     activeSlotIndex = 1 - activeSlotIndex;
     isTransitioning = false;
+    updateStageOrientation(getActiveVideo());
 
     centerIndicator.classList.remove('active');
     updateSideRailUI(reel);
@@ -1756,6 +1832,9 @@ window.addEventListener('wheel', (e) => {
 
 // Video Buffering & Scrubbing on Both Elements
 [videoA, videoB].forEach((vid) => {
+  vid.addEventListener('loadedmetadata', () => {
+    if (vid === getActiveVideo()) updateStageOrientation(vid);
+  });
   vid.addEventListener('waiting', () => {
     if (vid === getActiveVideo()) stageSpinner.style.opacity = '1';
   });
@@ -1857,6 +1936,60 @@ btnAudioToggle.addEventListener('touchend', (e) => {
   toggleAudio();
 });
 
+// Fullscreen Toggle
+function updateFullscreenUI() {
+  if (!btnFullscreen) return;
+  const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
+  btnFullscreen.innerHTML = isFs
+    ? `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="4 14 10 14 10 20"></polyline>
+        <polyline points="20 10 14 10 14 4"></polyline>
+        <line x1="14" y1="10" x2="21" y2="3"></line>
+        <line x1="3" y1="21" x2="10" y2="14"></line>
+      </svg>`
+    : `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 3 21 3 21 9"></polyline>
+        <polyline points="9 21 3 21 3 15"></polyline>
+        <line x1="21" y1="3" x2="14" y2="10"></line>
+        <line x1="3" y1="21" x2="10" y2="14"></line>
+      </svg>`;
+}
+
+function toggleFullscreen(e) {
+  if (isAnyModalActive()) return;
+  if (e) {
+    e.preventDefault();
+    e.stopPropagation();
+  }
+  const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+  if (fsEl) {
+    if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
+    else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+    return;
+  }
+  if (playerStage.requestFullscreen) {
+    playerStage.requestFullscreen().catch(() => {});
+  } else if (playerStage.webkitRequestFullscreen) {
+    playerStage.webkitRequestFullscreen();
+  } else {
+    const activeVid = getActiveVideo();
+    if (activeVid && activeVid.webkitEnterFullscreen) {
+      activeVid.webkitEnterFullscreen();
+    }
+  }
+}
+
+if (btnFullscreen) {
+  btnFullscreen.addEventListener('click', toggleFullscreen);
+  btnFullscreen.addEventListener('touchend', (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    toggleFullscreen();
+  });
+}
+document.addEventListener('fullscreenchange', updateFullscreenUI);
+document.addEventListener('webkitfullscreenchange', updateFullscreenUI);
+
 // Keyboard Navigation
 window.addEventListener('keydown', (e) => {
   if (isAnyModalActive()) return;
@@ -1879,6 +2012,8 @@ window.addEventListener('keydown', (e) => {
     }
   } else if (key === 'm') {
     toggleAudio();
+  } else if (key === 'f') {
+    toggleFullscreen();
   } else if (key === 'l') {
     toggleLove();
   }
